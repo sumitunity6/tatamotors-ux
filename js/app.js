@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const screen1 = document.getElementById('screen-1');
   const screen2 = document.getElementById('screen-2');
+  const hubBody = document.querySelector('#screen-2 .hub-body');
   const startBtn = document.getElementById('btn-start');
   const homeBtn = document.getElementById('btn-home');
   const fullscreenBtn = document.getElementById('btn-fullscreen');
@@ -10,23 +11,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalVideo = document.getElementById('modal-video');
   const videoPlayer = document.getElementById('showcase-video');
 
-
-  // If PDF is embedded as a base64 data URI (standalone HTML), convert to a Blob URL for reliable iframe rendering
+  // Resolve PDF URL (converting base64 data URI to Blob URL when running standalone)
   const pdfFrame = document.getElementById('pdf-frame');
   const downloadPdfBtn = document.getElementById('btn-download-pdf');
-  if (pdfFrame && pdfFrame.getAttribute('src') && pdfFrame.getAttribute('src').startsWith('data:application/pdf;base64,')) {
+  let pdfBaseUrl = pdfFrame ? (pdfFrame.getAttribute('src') || '').split('#')[0] : '';
+
+  if (pdfBaseUrl.startsWith('data:application/pdf;base64,')) {
     try {
-      const base64Part = pdfFrame.getAttribute('src').split(',')[1].split('#')[0];
+      const base64Part = pdfBaseUrl.split(',')[1];
       const binary = atob(base64Part);
       const bytes = new Uint8Array(binary.length);
       for (let i = 0; i < binary.length; i++) {
         bytes[i] = binary.charCodeAt(i);
       }
       const pdfBlob = new Blob([bytes], { type: 'application/pdf' });
-      const blobUrl = URL.createObjectURL(pdfBlob);
-      pdfFrame.src = blobUrl + '#view=FitH';
+      pdfBaseUrl = URL.createObjectURL(pdfBlob);
       if (downloadPdfBtn) {
-        downloadPdfBtn.href = blobUrl;
+        downloadPdfBtn.href = pdfBaseUrl;
       }
     } catch (err) {
       // Keep original src fallback
@@ -35,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showScreen(target) {
     if (target === 2) {
+      if (hubBody) hubBody.scrollTop = 0;
       screen1.classList.remove('is-active');
       screen2.classList.add('is-active');
     } else {
@@ -44,10 +46,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function resetModalScroll(modal) {
+    if (!modal) return;
+    const body = modal.querySelector('.modal-body');
+    if (body) {
+      body.scrollTop = 0;
+      body.scrollLeft = 0;
+    }
+    const gallery = modal.querySelector('.gallery-scroll');
+    if (gallery) {
+      gallery.scrollTop = 0;
+    }
+  }
+
   function openModal(modal) {
     closeAllModals();
+    resetModalScroll(modal);
+
+    if (modal === modalPdf && pdfFrame && pdfBaseUrl) {
+      pdfFrame.src = `${pdfBaseUrl}#page=1&view=FitH&_t=${Date.now()}`;
+    }
+
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
+
+    requestAnimationFrame(() => resetModalScroll(modal));
+
     if (modal === modalVideo && videoPlayer) {
       videoPlayer.currentTime = 0;
       const playPromise = videoPlayer.play();
@@ -62,9 +86,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!m) return;
       m.classList.remove('is-open');
       m.setAttribute('aria-hidden', 'true');
+      resetModalScroll(m);
     });
+    if (pdfFrame) {
+      pdfFrame.src = 'about:blank';
+    }
     if (videoPlayer) {
       videoPlayer.pause();
+      videoPlayer.currentTime = 0;
     }
   }
 
