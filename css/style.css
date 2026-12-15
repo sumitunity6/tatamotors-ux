@@ -789,14 +789,16 @@ body.is-fullscreen .tablet-screen {
 @media (max-width: 960px) {
   .stage {
     padding: 0;
+    height: 100dvh;
   }
   .stage-toolbar {
     display: none;
   }
-  .tablet-frame {
+  .tablet-frame,
+  body.is-fullscreen .tablet-frame {
     max-width: 100%;
-    max-height: 100vh;
-    height: 100vh;
+    max-height: 100dvh;
+    height: 100dvh;
     aspect-ratio: auto;
     border-radius: 0;
     padding: 0;
@@ -807,14 +809,109 @@ body.is-fullscreen .tablet-screen {
   .tablet-screen {
     border-radius: 0;
   }
+  .hub-body {
+    justify-content: flex-start;
+    padding: 24px 20px 32px;
+  }
   .hub-grid {
     grid-template-columns: 1fr;
-    max-width: 480px;
+    max-width: 520px;
+    gap: 18px;
   }
   .pdf-kpis {
     grid-template-columns: repeat(2, 1fr);
   }
   .pdf-pillars {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .screen-welcome {
+    padding: 24px;
+  }
+  .welcome-center {
+    gap: 36px;
+  }
+  .welcome-logo {
+    width: min(360px, 88%);
+  }
+  .btn-start {
+    min-width: 200px;
+    padding: 16px 36px;
+    font-size: 17px;
+  }
+  .hub-header {
+    padding: 12px 16px;
+  }
+  .hub-logo {
+    height: 26px;
+  }
+  .btn-home {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .hub-body {
+    padding: 20px 16px 28px;
+  }
+  .hub-heading {
+    margin-bottom: 18px;
+  }
+  .hub-title {
+    font-size: 21px;
+    line-height: 1.25;
+  }
+  .thumb-content {
+    padding: 16px;
+  }
+  .thumb-name {
+    font-size: 18px;
+  }
+  .thumb-desc {
+    font-size: 13px;
+  }
+  .modal-backdrop {
+    padding: 0;
+  }
+  .modal-window {
+    border-radius: 0;
+    max-width: 100%;
+    height: 100%;
+  }
+  .modal-header {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .modal-title-wrap {
+    min-width: 0;
+    flex: 1;
+  }
+  .modal-title {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .btn-modal-secondary {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .btn-close {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+  .gallery-scroll {
+    padding: 14px;
+    gap: 14px;
+  }
+  .gallery-caption {
+    padding: 12px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .video-stage {
+    padding: 12px;
   }
 }
