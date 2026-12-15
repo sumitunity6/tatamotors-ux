@@ -147,6 +147,17 @@ body.is-fullscreen .stage-toolbar {
 body.is-fullscreen .stage-badge {
   display: none;
 }
+body.is-fullscreen .btn-fullscreen {
+  background: rgba(10, 25, 47, 0.78);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(10, 25, 47, 0.22);
+}
+body.is-fullscreen .btn-fullscreen:hover {
+  background: var(--tata-blue);
+  border-color: var(--tata-blue);
+}
 body.is-fullscreen .tablet-frame {
   max-width: 100%;
   max-height: 100vh;

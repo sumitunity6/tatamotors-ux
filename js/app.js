@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fullscreenBtn.addEventListener('click', () => {
       document.body.classList.toggle('is-fullscreen');
       const isFull = document.body.classList.contains('is-fullscreen');
-      fullscreenBtn.querySelector('span').textContent = isFull ? 'Exit Full Screen' : 'Full Screen';
+      fullscreenBtn.querySelector('span').textContent = isFull ? 'Tablet Mode' : 'Full Screen';
     });
   }
 });
