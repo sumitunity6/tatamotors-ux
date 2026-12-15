@@ -557,6 +557,20 @@ body.is-fullscreen .tablet-screen {
 }
 
 /* PDF Viewer Modal Content */
+
+.modal-body-pdf {
+  overflow: hidden;
+  background: #525659;
+}
+
+.pdf-embed-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  background: #525659;
+}
+
 .pdf-viewer-scroll {
   padding: 24px;
   display: flex;

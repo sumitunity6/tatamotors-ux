@@ -10,6 +10,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalVideo = document.getElementById('modal-video');
   const videoPlayer = document.getElementById('showcase-video');
 
+
+  // If PDF is embedded as a base64 data URI (standalone HTML), convert to a Blob URL for reliable iframe rendering
+  const pdfFrame = document.getElementById('pdf-frame');
+  const downloadPdfBtn = document.getElementById('btn-download-pdf');
+  if (pdfFrame && pdfFrame.getAttribute('src') && pdfFrame.getAttribute('src').startsWith('data:application/pdf;base64,')) {
+    try {
+      const base64Part = pdfFrame.getAttribute('src').split(',')[1].split('#')[0];
+      const binary = atob(base64Part);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const pdfBlob = new Blob([bytes], { type: 'application/pdf' });
+      const blobUrl = URL.createObjectURL(pdfBlob);
+      pdfFrame.src = blobUrl + '#view=FitH';
+      if (downloadPdfBtn) {
+        downloadPdfBtn.href = blobUrl;
+      }
+    } catch (err) {
+      // Keep original src fallback
+    }
+  }
+
   function showScreen(target) {
     if (target === 2) {
       screen1.classList.remove('is-active');

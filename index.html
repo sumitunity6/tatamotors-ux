@@ -165,7 +165,7 @@
                 <span class="modal-title" id="modal-pdf-title">Information — Better Always Brochure (PDF)</span>
               </div>
               <div class="modal-actions">
-                <a class="btn-modal-secondary" href="assets/brochure.pdf" download="Tata-Motors-Better-Always.pdf">
+                <a class="btn-modal-secondary" id="btn-download-pdf" href="assets/brochure.pdf" download="Tata-Motors-Better-Always.pdf">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>
@@ -181,62 +181,13 @@
                 </button>
               </div>
             </div>
-            <div class="modal-body">
-              <div class="pdf-viewer-scroll">
-                <article class="pdf-page-sheet">
-                  <div class="pdf-sheet-head">
-                    <img src="assets/new-logo.png" alt="Tata Motors Commercial Vehicles">
-                    <span class="pdf-sheet-badge">Page 1 of 2 • Product &amp; Vision Overview</span>
-                  </div>
-                  <h2 class="pdf-h1">Bharat Moves Forward with Better Always</h2>
-                  <p class="pdf-lead">For decades, Tata Motors Commercial Vehicles has stood at the centre of India's growth—moving people and goods, powering industries, and enabling progress with trust, innovation, and sustainability.</p>
-                  <img class="pdf-hero" src="assets/images/highway-truck.png" alt="Tata Motors Commercial Vehicle">
-                  <div class="pdf-kpis">
-                    <div class="pdf-kpi">
-                      <div class="pdf-kpi-val">No. 1</div>
-                      <div class="pdf-kpi-lbl">CV Manufacturer in India</div>
-                    </div>
-                    <div class="pdf-kpi">
-                      <div class="pdf-kpi-val">4,593</div>
-                      <div class="pdf-kpi-lbl">Sales &amp; Service Touch Points</div>
-                    </div>
-                    <div class="pdf-kpi">
-                      <div class="pdf-kpi-val">35.7%</div>
-                      <div class="pdf-kpi-lbl">Retail Market Share (FY26)</div>
-                    </div>
-                    <div class="pdf-kpi">
-                      <div class="pdf-kpi-val">62 km</div>
-                      <div class="pdf-kpi-lbl">Workshop Reach Across 90% Districts</div>
-                    </div>
-                  </div>
-                </article>
-
-                <article class="pdf-page-sheet">
-                  <div class="pdf-sheet-head">
-                    <img src="assets/new-logo.png" alt="Tata Motors Commercial Vehicles">
-                    <span class="pdf-sheet-badge">Page 2 of 2 • Core Philosophy &amp; Ecosystem</span>
-                  </div>
-                  <h3 class="pdf-h2">Our Core Philosophy</h3>
-                  <div class="pdf-pillars">
-                    <div class="pdf-pillar">
-                      <h4>The Power of Trust</h4>
-                      <p>Upholding integrity and reliability to earn the confidence of customers, partners, and communities worldwide.</p>
-                    </div>
-                    <div class="pdf-pillar">
-                      <h4>Durability with Purpose</h4>
-                      <p>Engineered for rough roads, heavy loads, and extreme conditions with unmatched resilience and dependability.</p>
-                    </div>
-                    <div class="pdf-pillar">
-                      <h4>Innovating for All</h4>
-                      <p>Combining Fleet Edge telematics, Collision Mitigation (CMS), and Lane Departure Warning (LDWS) with smart value.</p>
-                    </div>
-                    <div class="pdf-pillar">
-                      <h4>Commitment to Sustainability</h4>
-                      <p>Leading commercial vehicle decarbonization with EVs, LNG, and hydrogen solutions toward Net Zero by 2045.</p>
-                    </div>
-                  </div>
-                </article>
-              </div>
+            <div class="modal-body modal-body-pdf">
+              <iframe
+                id="pdf-frame"
+                class="pdf-embed-frame"
+                src="assets/brochure.pdf#view=FitH"
+                title="Tata Motors Better Always Brochure PDF"
+              ></iframe>
             </div>
           </div>
         </div>
