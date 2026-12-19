@@ -1,302 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tata Motors Commercial Vehicles — Better Always | Tablet UX</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<title>Tata Motors Commercial Vehicles | Better Always</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1F4A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body class="is-fullscreen">
-  <div class="stage">
-    <div class="stage-toolbar">
-      <div class="stage-badge">
-        <span class="stage-badge-dot"></span>
-        <span>Tata Motors CV • Tablet Mock UX (4:3 Landscape)</span>
-      </div>
-      <button type="button" class="btn-fullscreen" id="btn-fullscreen" aria-label="Toggle tablet frame mode">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 3 21 3 21 9"></polyline>
-          <polyline points="9 21 3 21 3 15"></polyline>
-          <line x1="21" y1="3" x2="14" y2="10"></line>
-          <line x1="3" y1="21" x2="10" y2="14"></line>
-        </svg>
-        <span>Tablet Mode</span>
-      </button>
-    </div>
+<body>
+<div id="stage" class="stage" data-panel="1">
 
-    <div class="tablet-frame">
-      <div class="tablet-camera" aria-hidden="true"></div>
+  <div id="viewport" class="viewport">
+    <div id="track" class="track">
 
-      <div class="tablet-screen">
-        <!-- SCREEN 1: Logo Only + Start Button -->
-        <section class="screen screen-welcome is-active" id="screen-1" aria-label="Welcome Screen">
-          <div class="welcome-center">
-            <img
-              class="welcome-logo"
-              src="assets/new-logo.png"
-              alt="Tata Motors Commercial Vehicles | Better Always"
-            >
-            <button type="button" class="btn-start" id="btn-start">
-              <span>Start</span>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </div>
-        </section>
-
-        <!-- SCREEN 2: Hub with 3 Thumbnail Buttons + Home Button -->
-        <section class="screen screen-hub" id="screen-2" aria-label="Experience Hub">
-          <header class="hub-header">
-            <img
-              class="hub-logo"
-              src="assets/new-logo.png"
-              alt="Tata Motors Commercial Vehicles"
-            >
-            <button type="button" class="btn-home" id="btn-home">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                <polyline points="9 22 9 12 15 12 15 22"></polyline>
-              </svg>
-              <span>Home</span>
-            </button>
-          </header>
-
-          <main class="hub-body">
-            <div class="hub-heading">
-              <span class="hub-eyebrow">Better Always Experience</span>
-              <h1 class="hub-title">Explore Tata Motors Commercial Vehicles</h1>
-            </div>
-
-            <div class="hub-grid">
-              <!-- Button 1: Information (PDF) -->
-              <button type="button" class="thumb-card" id="card-info">
-                <div class="thumb-media">
-                  <img src="assets/images/highway-truck.png" alt="Information Brochure Preview">
-                  <div class="thumb-overlay">
-                    <div class="thumb-icon-badge" aria-hidden="true">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <div class="thumb-content">
-                  <span class="thumb-tag">PDF Brochure</span>
-                  <h2 class="thumb-name">Information</h2>
-                  <p class="thumb-desc">Explore our Better Always vision, key milestones, and complete mobility ecosystem.</p>
-                  <span class="thumb-cta">
-                    Open Document
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                  </span>
-                </div>
-              </button>
-
-              <!-- Button 2: Photo Gallery -->
-              <button type="button" class="thumb-card" id="card-gallery">
-                <div class="thumb-media">
-                  <img src="assets/images/ev-truck.png" alt="Photo Gallery Preview">
-                  <div class="thumb-overlay">
-                    <div class="thumb-icon-badge" aria-hidden="true">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                        <polyline points="21 15 16 10 5 21"></polyline>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <div class="thumb-content">
-                  <span class="thumb-tag">Scroll View</span>
-                  <h2 class="thumb-name">Photo Gallery</h2>
-                  <p class="thumb-desc">Browse commercial fleet photography across highway, EV, cockpit, and urban mobility.</p>
-                  <span class="thumb-cta">
-                    View Photos
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                  </span>
-                </div>
-              </button>
-
-              <!-- Button 3: Video Info -->
-              <button type="button" class="thumb-card" id="card-video">
-                <div class="thumb-media">
-                  <img src="assets/images/smart-cockpit.png" alt="Video Info Preview">
-                  <div class="thumb-overlay">
-                    <div class="thumb-icon-badge" aria-hidden="true">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <div class="thumb-content">
-                  <span class="thumb-tag">Showcase Film</span>
-                  <h2 class="thumb-name">Video Info</h2>
-                  <p class="thumb-desc">Watch the Better Always commercial vehicles showcase highlighting innovation and reach.</p>
-                  <span class="thumb-cta">
-                    Play Video
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                  </span>
-                </div>
-              </button>
-            </div>
-          </main>
-        </section>
-
-        <!-- MODAL 1: PDF / INFORMATION VIEWER -->
-        <div class="modal-backdrop" id="modal-pdf" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-pdf-title">
-          <div class="modal-window">
-            <div class="modal-header">
-              <div class="modal-title-wrap">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                </svg>
-                <span class="modal-title" id="modal-pdf-title">Information — Better Always Brochure (PDF)</span>
-              </div>
-              <div class="modal-actions">
-                <a class="btn-modal-secondary" id="btn-download-pdf" href="assets/brochure.pdf" download="Tata-Motors-Better-Always.pdf">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                  </svg>
-                  <span>Download PDF</span>
-                </a>
-                <button type="button" class="btn-close" data-close-modal aria-label="Close Information PDF">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="modal-body modal-body-pdf">
-              <iframe
-                id="pdf-frame"
-                class="pdf-embed-frame"
-                src="assets/brochure.pdf#view=FitH"
-                title="Tata Motors Better Always Brochure PDF"
-              ></iframe>
-            </div>
+      <!-- Panel 0: Specification (left of Home) -->
+      <section class="panel panel-spec" id="panel-0" aria-label="Product specification">
+        <header class="bar">
+          <img class="bar-logo" src="assets/img/logo-blue.png" alt="Tata Motors Commercial Vehicles" draggable="false">
+          <h2 class="bar-title">Product specification</h2>
+          <a class="bar-link" href="assets/pdf/Tata-Motors-Better-Always.pdf" target="_blank" rel="noopener">Open PDF</a>
+        </header>
+        <div class="panel-body spec-scroll" id="spec-scroll">
+          <div class="spec-pages">
+            <img src="assets/img/spec-page-1.jpg" alt="Page 1 of 7" draggable="false">
+            <img src="assets/img/spec-page-2.jpg" alt="Page 2 of 7" draggable="false">
+            <img src="assets/img/spec-page-3.jpg" alt="Page 3 of 7" draggable="false" loading="lazy">
+            <img src="assets/img/spec-page-4.jpg" alt="Page 4 of 7" draggable="false" loading="lazy">
+            <img src="assets/img/spec-page-5.jpg" alt="Page 5 of 7" draggable="false" loading="lazy">
+            <img src="assets/img/spec-page-6.jpg" alt="Page 6 of 7" draggable="false" loading="lazy">
+            <img src="assets/img/spec-page-7.jpg" alt="Page 7 of 7" draggable="false" loading="lazy">
           </div>
         </div>
+        <footer class="foot foot-right">
+          <button class="hint hint-back" type="button" data-goto="1">
+            <span class="hint-text">Swipe left to go back</span>
+            <span class="hint-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+          </button>
+        </footer>
+      </section>
 
-        <!-- MODAL 2: PHOTO GALLERY (SCROLL VIEW) -->
-        <div class="modal-backdrop" id="modal-gallery" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-gallery-title">
-          <div class="modal-window">
-            <div class="modal-header">
-              <div class="modal-title-wrap">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                  <polyline points="21 15 16 10 5 21"></polyline>
-                </svg>
-                <span class="modal-title" id="modal-gallery-title">Photo Gallery — Commercial Fleet</span>
-              </div>
-              <div class="modal-actions">
-                <button type="button" class="btn-close" data-close-modal aria-label="Close Photo Gallery">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="modal-body">
-              <div class="gallery-scroll">
-                <figure class="gallery-item">
-                  <img src="assets/images/highway-truck.png" alt="Heavy-Duty Highway Transport">
-                  <figcaption class="gallery-caption">
-                    <div>
-                      <h4>Heavy-Duty Highway Excellence</h4>
-                      <p>Aerodynamic long-haul performance built for India's freight corridors.</p>
-                    </div>
-                    <span class="gallery-index">1 / 4</span>
-                  </figcaption>
-                </figure>
-
-                <figure class="gallery-item">
-                  <img src="assets/images/ev-truck.png" alt="Electric Commercial Mobility">
-                  <figcaption class="gallery-caption">
-                    <div>
-                      <h4>Zero-Emission Electric Mobility</h4>
-                      <p>Clean-energy commercial fleets driving toward Net Zero by 2045.</p>
-                    </div>
-                    <span class="gallery-index">2 / 4</span>
-                  </figcaption>
-                </figure>
-
-                <figure class="gallery-item">
-                  <img src="assets/images/smart-cockpit.png" alt="Ergonomic Smart Cockpit">
-                  <figcaption class="gallery-caption">
-                    <div>
-                      <h4>Driver-Centric Digital Cockpit</h4>
-                      <p>Fleet Edge telematics, Collision Mitigation (CMS), and ergonomic comfort.</p>
-                    </div>
-                    <span class="gallery-index">3 / 4</span>
-                  </figcaption>
-                </figure>
-
-                <figure class="gallery-item">
-                  <img src="assets/images/urban-truck.png" alt="Urban Last-Mile Delivery">
-                  <figcaption class="gallery-caption">
-                    <div>
-                      <h4>Agile Urban Last-Mile Delivery</h4>
-                      <p>Compact commercial powerhouses designed for high uptime and profitability.</p>
-                    </div>
-                    <span class="gallery-index">4 / 4</span>
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
+      <!-- Panel 1: Home -->
+      <section class="panel panel-home" id="panel-1" aria-label="Home">
+        <div class="slash slash-a" aria-hidden="true"></div>
+        <div class="slash slash-b" aria-hidden="true"></div>
+        <div class="slash slash-c" aria-hidden="true"></div>
+        <header class="home-head">
+          <img src="assets/img/logo-blue.png" alt="Tata Motors Commercial Vehicles. Better Always." draggable="false">
+        </header>
+        <div class="hero">
+          <img class="hero-img" src="assets/img/hero-truck.png" alt="Tata Prima heavy duty tipper truck" draggable="false">
+          <p class="hero-name">Prima heavy duty tipper</p>
+        </div>
+        <div class="qr-card">
+          <img src="assets/img/qr.png" alt="QR code linking to cv.tatamotors.com/better-always" draggable="false">
+          <div class="qr-text">
+            <strong>Scan to explore online</strong>
+            <span>cv.tatamotors.com/better-always</span>
           </div>
         </div>
+        <footer class="foot foot-split">
+          <button class="hint hint-left" type="button" data-goto="0">
+            <span class="hint-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+            <span class="hint-text">Swipe right to see product specification</span>
+          </button>
+          <button class="hint hint-right" type="button" data-goto="2">
+            <span class="hint-text">Swipe left to watch video</span>
+            <span class="hint-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </button>
+        </footer>
+      </section>
 
-        <!-- MODAL 3: VIDEO INFO -->
-        <div class="modal-backdrop" id="modal-video" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-video-title">
-          <div class="modal-window">
-            <div class="modal-header">
-              <div class="modal-title-wrap">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                </svg>
-                <span class="modal-title" id="modal-video-title">Video Info — Better Always Showcase</span>
-              </div>
-              <div class="modal-actions">
-                <button type="button" class="btn-close" data-close-modal aria-label="Close Video">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="modal-body">
-              <div class="video-stage">
-                <video id="showcase-video" class="video-player" controls playsinline preload="metadata">
-                  <source src="assets/video/better-always-showcase.mp4" type="video/mp4">
-                  Your browser does not support HTML5 video.
-                </video>
-                <p class="video-caption-bar">Tata Motors Commercial Vehicles | Better Always — Product &amp; Mobility Ecosystem Film</p>
-              </div>
-            </div>
-          </div>
+      <!-- Panel 2: Video grid (right of Home) -->
+      <section class="panel panel-video" id="panel-2" aria-label="Product videos">
+        <header class="bar">
+          <img class="bar-logo" src="assets/img/logo-blue.png" alt="Tata Motors Commercial Vehicles" draggable="false">
+          <h2 class="bar-title">Product videos</h2>
+        </header>
+        <div class="panel-body">
+          <p class="lead">Tap a video to watch it.</p>
+          <div class="vgrid" id="vgrid"></div>
         </div>
-      </div>
+        <footer class="foot foot-left">
+          <button class="hint hint-back" type="button" data-goto="1">
+            <span class="hint-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+            <span class="hint-text">Swipe right to go back</span>
+          </button>
+        </footer>
+      </section>
+
     </div>
   </div>
 
-  <script src="js/app.js"></script>
+  <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- Video player overlay -->
+  <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="player-title" hidden>
+    <header class="player-bar">
+      <h2 id="player-title">Video</h2>
+      <button class="btn-close" id="player-close" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Close video</span>
+      </button>
+    </header>
+    <div class="player-body">
+      <video id="vid" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+
+</div>
+<script src="js/app.js"></script>
 </body>
 </html>
